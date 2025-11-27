@@ -3,8 +3,15 @@ const router = express.Router();
 
 const Author = require('../models/author');
 
-router.get('/', (req, res) => {
-    res.render('authors/index');
+router.get('/', async (req, res) => {
+    try {
+        const authors = await Author.find({});
+        res.render('authors/index', {
+            authors,
+        });
+    } catch {
+        res.redirect('/');
+    }
 })
 
 router.get('/new', (req, res) => {
